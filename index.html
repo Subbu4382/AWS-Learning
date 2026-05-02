@@ -3,108 +3,233 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My AWS Learning Path</title>
+    <title>My AWS Learning Dashboard</title>
     <style>
-        /* General Styles */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --aws-navy: #232f3e;
+            --aws-orange: #ff9900;
+            --aws-squid-ink: #161e2d;
+            --bg-light: #f1f3f4;
+            --text-main: #444;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            background-color: #f2f3f3;
-            color: #232f3e; /* AWS Dark Blue */
+        }
+
+        body {
+            font-family: 'Amazon Ember', 'Segoe UI', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
             display: flex;
-            flex-direction: column;
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 250px;
+            background-color: var(--aws-navy);
+            height: 100vh;
+            color: white;
+            position: fixed;
+            padding: 2rem 1rem;
+        }
+
+        nav h2 {
+            color: var(--aws-orange);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            padding: 12px 0;
+            border-bottom: 1px solid #37475a;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav ul li:hover {
+            color: var(--aws-orange);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 250px;
+            padding: 3rem;
+            width: 100%;
+        }
+
+        .header-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--aws-orange);
+        }
+
+        h1 {
+            color: var(--aws-navy);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+            gap: 1.5rem;
+        .card {
+            background: var(--white);
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+            margin-bottom: 1rem;
+            display: flex;
             align-items: center;
         }
 
-        /* Header */
-        header {
-            background-color: #232f3e;
-            color: #ffffff;
-            width: 100%;
-            padding: 2rem 0;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            content: "☁️";
+            margin-right: 10px;
         }
 
-        header h1 {
-            margin: 0;
-            font-size: 2.5rem;
-        }
-
-        header span {
-            color: #ff9900; /* AWS Orange */
-        }
-
-        /* Content Card */
-        .container {
-            background: white;
-            padding: 2rem;
-            margin-top: 3rem;
+        .ec2-detail {
+            background: var(--white);
+            padding: 2.5rem;
             border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 600px;
-            width: 90%;
-            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
-        .status-badge {
-            background-color: #ff9900;
-            color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-weight: bold;
+        .ec2-detail h2 {
+            color: var(--aws-navy);
+            border-bottom: 2px solid var(--aws-orange);
             display: inline-block;
-            margin-bottom: 1rem;
         }
 
-        /* Button */
-        .btn {
-            display: inline-block;
-            margin-top: 1.5rem;
-            padding: 10px 25px;
-            background-color: #ff9900;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
+        .info-box {
+            background: #fffaf0;
+            border: 1px solid #ffebcc;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
         }
 
-        .btn:hover {
-            background-color: #e68a00;
+        ul.specs {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        ul.specs li {
+            margin-bottom: 10px;
         }
 
         footer {
-            margin-top: auto;
-            padding: 2rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: #888;
             font-size: 0.9rem;
-            color: #666;
         }
+
+        @media (max-width: 768px) {
+            nav { width: 100%; height: auto; position: relative; }
+            main { margin-left: 0; padding: 1.5rem; }
+            body { flex-direction: column; }
+        }
+            margin-bottom: 1.5rem;
+        /* EC2 Detailed Section */
     </style>
+        .card h3::before {
+            color: var(--aws-navy);
 </head>
+        .card h3 {
 <body>
 
-    <header>
-        <h1>Cloud <span>Quest</span></h1>
-        <p>My Journey into Amazon Web Services</p>
-    </header>
 
-    <div class="container">
-        <div class="status-badge">Current Level: Practitioner</div>
-        <h2>Hello, Cloud World!</h2>
-        <p>I am currently learning how to build, deploy, and scale applications using the global infrastructure of AWS.</p>
-        
-            <li>Lambda - Serverless Logic</li>
+    <nav>
+        <h2>Cloud Guide</h2>
+        <ul>
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-radius: 8px;
+
+        }
+            margin-bottom: 3rem;
+
+            <li>Dashboard</li>
+
+            <li>EC2 Essentials</li>
+
+            <li>S3 Storage</li>
+
+            <li>IAM Security</li>
+            <li>VPC Networking</li>
+
         </ul>
 
-        <br>
-    </div>
+    </nav>
 
-    <footer>
-        Built by a Future Solutions Architect &copy; 2026
-    </footer>
+    <main>
+
+        <div class="header-section">
+
+            <h1>My AWS Learning</h1>
+            <p>Tracking the journey to becoming a Cloud Solutions Architect.</p>
+
+        </div>
+
+
+        <div class="grid">
+            <div class="card">
+                <h3>S3 (Simple Storage Service)</h3>
+                <p>Scalable object storage for data backup, archival, and analytics. Perfect for hosting static websites like this one!</p>
+            </div>
+            <div class="card">
+                <h3>IAM (Identity & Access Management)</h3>
+
+                <p>The "Security Guard" of AWS. Manage users, groups, and permissions to securely access your cloud resources.</p>
+
+            </div>
+            <div class="card">
+                <h3>VPC (Virtual Private Cloud)</h3>
+                <p>Your private slice of the AWS cloud. It allows you to launch resources in a logically isolated virtual network.</p>
+            </div>
+        </div>
+
+        <section class="ec2-detail">
+            <h2>Deep Dive: Amazon EC2</h2>
+            <p><strong>Amazon Elastic Compute Cloud (EC2)</strong> provides scalable computing capacity in the AWS Cloud. Using Amazon EC2 eliminates your need to invest in hardware upfront, so you can develop and deploy applications faster.</p>
+            
+            <div class="info-box">
+                <strong>Key Concept:</strong> "Elastic" refers to the ability to resize your compute capacity (RAM/CPU) up or down instantly based on demand.
+            </div>
+
+            <h3>Core Components of EC2:</h3>
+            <ul class="specs">
+                <li><strong>Instances:</strong> The virtual computing environments (Servers). Since you are using Ubuntu, you are running an Ubuntu Linux Instance.</li>
+                <li><strong>AMIs (Amazon Machine Images):</strong> Pre-configured templates for your instances (like Ubuntu, Amazon Linux, or Windows).</li>
+                <li><strong>Instance Types:</strong> Various combinations of CPU, memory, and storage. (e.g., <code>t2.micro</code> is the Free Tier favorite).</li>
+                <li><strong>Security Groups:</strong> A virtual firewall that controls traffic to your instance (like the Port 5173 rule you just added).</li>
+                <li><strong>EBS (Elastic Block Store):</strong> Persistent storage volumes for your data—think of this as the hard drive attached to your server.</li>
+            </ul>
+
+            <p style="margin-top: 1.5rem;">You are currently using <strong>Git Bash</strong> and <strong>SSH</strong> to remotely manage your instance. This allows you to run Node.js apps and manage files just like you would on a local terminal.</p>
+        </section>
+
+        <footer>
+            &copy; 2026 | Learning AWS Step-by-Step
+
+        </footer>
+    </main>
+
+
 </body>
-</html>
-        <a href="https://aws.amazon.com/training/" class="btn" target="_blank">View AWS Training</a>
 
+</html>
